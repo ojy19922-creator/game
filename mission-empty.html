@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0, width=device-width" />
+  <link rel="stylesheet" href="css/style-normal.css" type="text/css" />
+  <link rel="stylesheet" href="css/style.css" type="text/css" />
+  <title>멀티미션</title>
+</head>
+
+<body>
+  <div id="index" class="index">
+    <div class="wrap">
+      <!-- Header / Nav -->
+      <header class="header">
+        <nav class="nav" aria-label="상단 내비게이션">
+          <ul class="nav__list">
+            <!-- 진입한 업체의 아이콘이 표시 -->
+            <li class="nav__left">
+              <a class="nav__logo" href="/" aria-label="해당 홈으로 이동">
+                <img src="imgs/image-10.png" alt="앱 로고" />
+              </a>
+            </li>
+
+            <li class="nav__center">
+              <p class="nav__title">멀티미션</p>
+            </li>
+            <!-- 검색창 -->
+            <li class="nav__right">
+              <button type="button" class="nav__search" aria-label="검색">
+                <img src="imgs/search.svg" alt="" />
+              </button>
+            </li>
+          </ul>
+        </nav>
+      </header>
+
+      <!-- Content (여기만 스크롤) -->
+      <main class="content" id="content">
+        <!-- Summary -->
+        <section class="summary" aria-label="누적 금액">
+          <p class="summary__kicker">게임미션 참여하고</p>
+          <div class="summary__row">
+            <!-- DEV: 누적/집계 금액 바인딩 -->
+            <p class="summary__amount">2,562,784</p>
+            <p class="summary__unit">원 받기</p>
+          </div>
+        </section>
+
+        <!-- Progress (스크롤 시 축소/우측 sticky) -->
+        <section class="progress" id="progress" aria-label="진행 중인 미션" role="button" tabindex="0">
+          <div class="progress__inner">
+            <div class="progress__icon" aria-hidden="true">
+              <img src="imgs/game0.svg" alt="" />
+            </div>
+
+            <p class="progress__label">진행 중인 미션</p>
+            <!-- DEV: 진행중 미션 개수 바인딩 -->
+            <p class="progress__count">000</p>
+            
+          </div>
+        </section>
+
+        <!-- 진행 중 미션창일때 보이는 배너 화면 -->
+        <!-- <section class="progress" id="progressNew" aria-label="새미션">
+          <div class="progress__inner">
+            <div class="progress__icon" aria-hidden="true">
+              <img class="progress__badge" src="imgs/new_bage.svg" alt="new" />
+            </div>
+
+            <p class="progress__label">새로운 미션 완료하고 리워드 받기</p>
+          </div>
+        </section> -->
+
+        <!-- Item box -->
+        <section class="itembox" id="itembox" aria-label="미션 목록">
+          <!-- Tabs -->
+          <div class="tab-menu">
+            <div class="tab" role="tablist" aria-label="미션 필터">
+              <button type="button" class="tab__item is-active" data-tab="all" role="tab" aria-selected="true">
+                  <!-- DEV:
+                        - 'N' 배지는 '새 미션 존재 여부'에 따라 노출/비노출
+                        - 새 미션이 1개 이상이면 노출 (hasNewMission === true)
+                        - 새 미션이 없으면 렌더링하지 않거나 hidden 처리 -->
+                <img class="tab__badge" src="imgs/bage.svg" alt="" aria-hidden="true" />
+                <span class="tab__txt">전체 미션</span>
+              </button>
+
+              <button type="button" class="tab__item" data-tab="inprogress" role="tab" aria-selected="false">
+                <span class="tab__txt">진행 중 미션</span>
+              </button>
+            </div>
+          </div>
+        <!-- List 없을때 -->
+        <!-- DEV: '진행 중 미션' 탭에서 진행중 미션 0개일 때만 노출 -->
+        <section class="empty" id="emptyInprogress" aria-label="진행 중 미션 없음" hidden>
+            <div class="empty__icon" aria-hidden="true">
+                <img class="empty__icon-img" src="imgs/Game.svg" alt="" />
+            </div>
+            <div class="empty__txt">
+                <p class="empty__title">진행 중인<br />미션이 없어요.</p>
+                <p class="empty__desc">미션을 시작하면 여기에서 진행 상황을 확인할 수 있어요.</p>
+            </div>
+        </section>
+          <!-- List -->
+          <div class="list-box" id="listBox">
+            <a class="list-item" href="mission-detail.html" data-id="1" aria-label="고블린 우드 미션 상세">
+              <div class="list-item__icon">
+                <img class="mission-icon" src="imgs/mission-icon0.png" alt="" />
+                <!-- 미션 진행 중 일 때만 ON -->
+                <!-- <span class="icon-badge" aria-hidden="true">
+                  <img src="imgs/game1.svg" alt="" />
+                </span> -->
+              </div>
+
+              <div class="mission">
+                <div class="mission__group">
+                  <!-- DEV: 뷰포트/컨테이너 너비 기준, 텍스트가 넘어가면 말줄임표 (1줄 ellipsis) -->
+                  <p class="mission__title">고블린 우드 : 숲속 방치 타이쿤 (멀티 고블린 우드 : 숲속 방치 타이쿤 (멀티</p>
+                  <p class="mission__desc">미션달성하고 리워드 받기</p>
+                </div>
+
+                <div class="reward">
+                  <span class="reward__label">최대</span>
+                   <!-- DEV: 최대 리워드 금액 바인딩 -->
+                  <span class="reward__value">2,562원</span>
+                </div>
+              </div>
+            </a>
+            <a class="list-item" href="#" data-id="2">
+              <div class="list-item__icon">
+                <img class="mission-icon" src="imgs/mission-icon1.png" alt="" />
+                 <!-- 미션 진행 중 일 때만 ON -->
+                <!-- <span class="icon-badge" aria-hidden="true">
+                  <img src="imgs/game1.svg" alt="" />
+                </span> -->
+              </div>
+
+              <div class="mission">
+                <div class="mission__group">
+                    <!-- DEV: 뷰포트/컨테이너 너비 기준, 텍스트가 넘어가면 말줄임표 (1줄 ellipsis) -->
+                  <p class="mission__title">[멀티액션] Bux Craze</p>
+                  <p class="mission__desc">미션달성하고 리워드 받기</p>
+                </div>
+
+                <div class="reward">
+                  <span class="reward__label">최대</span>
+                   <!-- DEV: 최대 리워드 금액 바인딩 -->
+                  <span class="reward__value">2,562원</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="list-item" href="#" data-id="3">
+              <div class="list-item__icon">
+                <img class="mission-icon" src="imgs/mission-icon2.png" alt="" />
+                <!-- 미션 진행 중이지 않을때 OFF -->
+                <!-- <span class="icon-badge" aria-hidden="true">
+                  <img src="imgs/game1.svg" alt="" />
+                </span> -->
+              </div>
+
+              <div class="mission">
+                <div class="mission__group">
+                    <!-- DEV: 뷰포트/컨테이너 너비 기준, 텍스트가 넘어가면 말줄임표 (1줄 ellipsis) -->
+                  <p class="mission__title">여명방주 : 엔드필드</p>
+                  <p class="mission__desc">미션달성하고 리워드 받기</p>
+                </div>
+
+                <div class="reward">
+                  <span class="reward__label">최대</span>
+                  <span class="reward__value">8,800원</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="list-item" href="#" data-id="4">
+              <div class="list-item__icon">
+                <img class="mission-icon" src="imgs/mission-icon3.png" alt="" />
+                 <!-- 미션 진행 중 일 때만 ON -->
+                <!-- <span class="icon-badge" aria-hidden="true">
+                  <img src="imgs/game1.svg" alt="" />
+                </span> -->
+              </div>
+
+              <div class="mission">
+                <div class="mission__group">
+                    <!-- DEV: 뷰포트/컨테이너 너비 기준, 텍스트가 넘어가면 말줄임표 (1줄 ellipsis) -->
+                  <p class="mission__title">로얄 킹덤</p>
+                  <p class="mission__desc">미션달성하고 리워드 받기</p>
+                </div>
+
+                <div class="reward">
+                  <span class="reward__label">최대</span>
+                   <!-- DEV: 최대 리워드 금액 바인딩 -->
+                  <span class="reward__value">970원</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="list-item" href="#" data-id="5">
+              <div class="list-item__icon">
+                <img class="mission-icon" src="imgs/mission-icon4.png" alt="" />
+                 <!-- 미션 진행 중 일 때만 ON -->
+                <!-- <span class="icon-badge" aria-hidden="true">
+                  <img src="imgs/game1.svg" alt="" />
+                </span> -->
+              </div>
+
+              <div class="mission">
+                <div class="mission__group">
+                    <!-- DEV: 뷰포트/컨테이너 너비 기준, 텍스트가 넘어가면 말줄임표 (1줄 ellipsis) -->
+                  <p class="mission__title">버거 플리즈</p>
+                  <p class="mission__desc">미션달성하고 리워드 받기</p>
+                </div>
+
+                <div class="reward">
+                  <span class="reward__label">최대</span>
+                   <!-- DEV: 최대 리워드 금액 바인딩 -->
+                  <span class="reward__value">3,152원</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="list-item" href="#" data-id="6">
+              <div class="list-item__icon">
+                <img class="mission-icon" src="imgs/mission-icon5.png" alt="" />
+                 <!-- 미션 진행 중 일 때만 ON -->
+                <!-- <span class="icon-badge" aria-hidden="true">
+                  <img src="imgs/game1.svg" alt="" />
+                </span> -->
+              </div>
+
+              <div class="mission">
+                <div class="mission__group">
+                    <!-- DEV: 뷰포트/컨테이너 너비 기준, 텍스트가 넘어가면 말줄임표 (1줄 ellipsis) -->
+                  <p class="mission__title">[멀티액션] Bux Craze</p>
+                  <p class="mission__desc">미션달성하고 리워드 받기</p>
+                </div>
+
+                <div class="reward">
+                  <span class="reward__label">최대</span>
+                   <!-- DEV: 최대 리워드 금액 바인딩 -->
+                  <span class="reward__value">2,562원</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="list-item" href="#" data-id="6">
+              <div class="list-item__icon">
+                <img class="mission-icon" src="imgs/mission-icon5.png" alt="" />
+                 <!-- 미션 off -->
+                <!-- <span class="icon-badge" aria-hidden="true">
+                  <img src="imgs/game1.svg" alt="" />
+                </span> -->
+              </div>
+
+              <div class="mission">
+                <div class="mission__group">
+                    <!-- DEV: 뷰포트/컨테이너 너비 기준, 텍스트가 넘어가면 말줄임표 (1줄 ellipsis) -->
+                  <p class="mission__title">[멀티액션] Bux Craze</p>
+                  <p class="mission__desc">미션달성하고 리워드 받기</p>
+                </div>
+
+                <div class="reward">
+                  <span class="reward__label">최대</span>
+                   <!-- DEV: 최대 리워드 금액 바인딩 -->
+                  <span class="reward__value">2,562원</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="list-item" href="#" data-id="6">
+              <div class="list-item__icon">
+                <img class="mission-icon" src="imgs/mission-icon5.png" alt="" />
+                 <!-- 미션 off -->
+                <!-- <span class="icon-badge" aria-hidden="true">
+                  <img src="imgs/game1.svg" alt="" />
+                </span> -->
+              </div>
+
+              <div class="mission">
+                <div class="mission__group">
+                    <!-- DEV: 뷰포트/컨테이너 너비 기준, 텍스트가 넘어가면 말줄임표 (1줄 ellipsis) -->
+                  <p class="mission__title">[멀티액션] Bux Craze</p>
+                  <p class="mission__desc">미션달성하고 리워드 받기</p>
+                </div>
+
+                <div class="reward">
+                  <span class="reward__label">최대</span>
+                   <!-- DEV: 최대 리워드 금액 바인딩 -->
+                  <span class="reward__value">2,562원</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="list-item" href="#" data-id="6">
+              <div class="list-item__icon">
+                <img class="mission-icon" src="imgs/mission-icon5.png" alt="" />
+                 <!-- 미션 on -->
+                <!-- <span class="icon-badge" aria-hidden="true">
+                  <img src="imgs/game1.svg" alt="" />
+                </span> -->
+              </div>
+
+              <div class="mission">
+                <div class="mission__group">
+                    <!-- DEV: 뷰포트/컨테이너 너비 기준, 텍스트가 넘어가면 말줄임표 (1줄 ellipsis) -->
+                  <p class="mission__title">[멀티액션] Bux Craze</p>
+                  <p class="mission__desc">미션달성하고 리워드 받기</p>
+                </div>
+
+                <div class="reward">
+                  <span class="reward__label">최대</span>
+                   <!-- DEV: 최대 리워드 금액 바인딩 -->
+                  <span class="reward__value">2,562원</span>
+                </div>
+              </div>
+            </a>
+
+            <a class="list-item" href="#" data-id="6">
+              <div class="list-item__icon">
+                <img class="mission-icon" src="imgs/mission-icon5.png" alt="" />
+                 <!-- 미션 off -->
+                <!-- <span class="icon-badge" aria-hidden="true">
+                  <img src="imgs/game1.svg" alt="" />
+                </span> -->
+              </div>
+
+              <div class="mission">
+                <div class="mission__group">
+                    <!-- DEV: 뷰포트/컨테이너 너비 기준, 텍스트가 넘어가면 말줄임표 (1줄 ellipsis) -->
+                  <p class="mission__title">[멀티액션] Bux Craze</p>
+                  <p class="mission__desc">미션달성하고 리워드 받기</p>
+                </div>
+
+                <div class="reward">
+                  <span class="reward__label">최대</span>
+                   <!-- DEV: 최대 리워드 금액 바인딩 -->
+                  <span class="reward__value">2,562원</span>
+                </div>
+              </div>
+            </a>
+
+
+
+
+
+
+          </div>
+        </section>
+      </main>
+
+
+    </div>
+      <!-- Footer -->
+      <footer class="footer-sign">
+        <div class="footer-sign__row">
+          <p class="footer-sign__brand">PINCRUX</p>
+          <p class="footer-sign__copy">Copyright PINCRUX. All rights reserved.</p>
+        </div>
+        <div class="footer-sign__links">
+          <a href="#" target="_blank" rel="noopener">이용문의</a>
+        </div>
+      </footer>
+  </div>
+
+
+<!-- 검색창 화면 -->
+<div class="search-sheet" id="searchSheet" aria-hidden="true">
+  <div class="search-sheet__inner" role="dialog" aria-modal="true" aria-label="검색">
+    <div class="search-sheet__top">
+      <div class="search-field">
+        <img class="search-field__icon" src="imgs/search.svg" alt="" aria-hidden="true">
+        <input class="search-field__input" type="search" placeholder="게임을 검색해보세요" />
+      </div>
+      <!-- 검색창 닫기 -->
+      <button type="button" class="search-sheet__close" id="searchClose">닫기</button>
+    </div>
+
+    <div class="search-sheet__section">
+      <div class="search-sheet__head">
+        <p class="search-sheet__title">최근 검색</p>
+        <!-- 검색 삭제 -->
+        <button type="button" class="search-sheet__clear">전체 삭제</button>
+      </div>
+
+      <ul class="search-sheet__list">
+       <li class="search-chip">
+        <span class="search-chip__txt">고블린</span>
+        <!-- 해당 검색어만 삭제 -->
+          <button type="button" class="search-chip__del" aria-label="삭제">
+          <img src="imgs/delete.svg" alt="" aria-hidden="true">
+        </button>
+       </li>
+       <li class="search-chip">
+        <span class="search-chip__txt">고블린</span>
+        <!-- 해당 검색어만 삭제 -->
+          <button type="button" class="search-chip__del" aria-label="삭제">
+          <img src="imgs/delete.svg" alt="" aria-hidden="true">
+        </button>
+       </li>
+       <li class="search-chip">
+        <span class="search-chip__txt">고블린</span>
+        <!-- 해당 검색어만 삭제 -->
+          <button type="button" class="search-chip__del" aria-label="삭제">
+          <img src="imgs/delete.svg" alt="" aria-hidden="true">
+        </button>
+       </li>
+
+      </ul>
+    </div>
+  </div>
+</div>
+
+
+
+  <!-- Progress 축소/우측 sticky 토글 -->
+  <script>
+    (function () {
+    const content = document.getElementById('content');
+    const progress = document.getElementById('progress');
+    const itembox = document.getElementById('itembox');
+
+    if (!content || !progress || !itembox) return;
+
+    function updateCompact() {
+        const contentTop = content.getBoundingClientRect().top;
+        const itemboxTop = itembox.getBoundingClientRect().top;
+
+        // itembox가 content 상단(=nav 바로 아래 스크롤 영역 top)에 닿으면 compact
+        const shouldCompact = itemboxTop <= contentTop + 0.5; // 오차 보정
+
+        progress.classList.toggle('is-sticky', shouldCompact);
+    progress.classList.toggle('is-compact', shouldCompact);
+    }
+
+    // 스크롤할 때마다 업데이트
+    content.addEventListener('scroll', updateCompact, { passive: true });
+
+    // 최초 1회도 반영
+    updateCompact();
+    })();
+
+    (function () {
+    const openBtn = document.querySelector('.nav__search');
+    const sheet = document.getElementById('searchSheet');
+    const closeBtn = document.getElementById('searchClose');
+
+    if (!openBtn || !sheet || !closeBtn) return;
+
+    function openSheet(){
+        sheet.classList.add('is-open');
+        sheet.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeSheet(){
+        sheet.classList.remove('is-open');
+        sheet.setAttribute('aria-hidden', 'true');
+    }
+
+    openBtn.addEventListener('click', openSheet);
+    closeBtn.addEventListener('click', closeSheet);
+
+    // 배경 클릭 닫기(원하면)
+    sheet.addEventListener('click', (e) => {
+        if (e.target === sheet) closeSheet();
+    });
+    })();
+
+    document.addEventListener('click', (e) => {
+    const btn = e.target.closest('.search-chip__del');
+    if (!btn) return;
+
+    const li = btn.closest('.search-chip');
+    if (li) li.remove();
+    });
+
+    // (function () {
+    // const tabBtns = document.querySelectorAll('.tab__item[data-tab]');
+    // const listItems = document.querySelectorAll('.list-box .list-item');
+
+    // if (!tabBtns.length || !listItems.length) return;
+
+    // function setActive(tab) {
+    //     // 탭 UI 상태
+    //     tabBtns.forEach((btn) => {
+    //     const isActive = btn.dataset.tab === tab;
+    //     btn.classList.toggle('is-active', isActive);
+    //     btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    //     });
+
+    //     // 리스트 필터
+    //     listItems.forEach((item) => {
+    //     const isInProgress = !!item.querySelector('.icon-badge'); 
+    //     // ✅ 진행중 탭이면 뱃지 있는 것만 보여주기
+    //     const shouldHide = (tab === 'inprogress') && !isInProgress;
+
+    //     item.style.display = shouldHide ? 'none' : '';
+    //     // 또는 item.hidden = shouldHide;  (선호하면 이걸로)
+    //     });
+    // }
+
+    // // 클릭 바인딩
+    // tabBtns.forEach((btn) => {
+    //     btn.addEventListener('click', () => setActive(btn.dataset.tab));
+    // });
+
+    // // 초기 상태(HTML에 is-active 붙어있는 탭 기준)
+    // const initial = document.querySelector('.tab__item.is-active')?.dataset.tab || 'all';
+    // setActive(initial);
+    // })();
+   
+    // 진행중인 미션 뱃지 활성 
+    (function () {
+        const progress = document.getElementById('progress');
+        const inprogressBtn = document.querySelector('.tab__item[data-tab="inprogress"]');
+
+        if (!progress || !inprogressBtn) return;
+
+        function goInprogress() {
+            inprogressBtn.click(); // ✅ 기존 탭 로직 재사용
+        }
+
+        // 클릭으로 전환
+        progress.addEventListener('click', goInprogress);
+
+        // 키보드(Enter/Space)로도 전환
+        progress.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            goInprogress();
+            }
+        });
+})();    
+
+// 리스트 목록 없을때 
+(function () {
+  const tabBtns = document.querySelectorAll('.tab__item[data-tab]');
+  const listBox = document.getElementById('listBox');            // ✅ 네가 추가한 listBox
+  const listItems = document.querySelectorAll('.list-box .list-item');
+  const empty = document.getElementById('emptyInprogress');      // ✅ empty id
+
+  if (!tabBtns.length || !listBox || !listItems.length || !empty) return;
+
+  function setActive(tab) {
+    // 탭 UI 상태
+    tabBtns.forEach((btn) => {
+      const isActive = btn.dataset.tab === tab;
+      btn.classList.toggle('is-active', isActive);
+      btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+    });
+
+    // 진행중 미션 판단(뱃지 있으면 진행중)
+    const inProgressItems = Array.from(listItems).filter((item) => !!item.querySelector('.icon-badge'));
+
+    // 리스트 필터(보이는/숨김)
+    listItems.forEach((item) => {
+      const isInProgress = !!item.querySelector('.icon-badge');
+
+      // 진행중 탭이면 진행중만 노출
+      if (tab === 'inprogress') {
+        item.hidden = !isInProgress;
+      } else {
+        item.hidden = false;
+      }
+    });
+
+    // ✅ 진행중 탭에서 0개면 empty 노출 / 리스트 숨김
+    if (tab === 'inprogress') {
+      const hasAny = inProgressItems.length > 0;
+      empty.hidden = hasAny;
+      listBox.hidden = !hasAny;
+    } else {
+      // 전체 탭에서는 empty 숨김, 리스트 노출
+      empty.hidden = true;
+      listBox.hidden = false;
+    }
+  }
+
+  // 클릭 바인딩
+  tabBtns.forEach((btn) => {
+    btn.addEventListener('click', () => setActive(btn.dataset.tab));
+  });
+
+  // 초기 상태
+  const initial = document.querySelector('.tab__item.is-active')?.dataset.tab || 'all';
+  setActive(initial);
+})();
+
+
+
+  </script>
+</body>
+</html>
